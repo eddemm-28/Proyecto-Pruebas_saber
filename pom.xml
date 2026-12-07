@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- A04: repositorio multi-módulo del Corte 2 -->
+    <!-- Repositorio multi-modulo (Corte 3) -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -14,17 +14,19 @@
 
     <groupId>co.edu.unicauca.saberpro</groupId>
     <artifactId>saberpro-parent</artifactId>
-    <version>2.0.0-SNAPSHOT</version>
+    <version>3.0.0-SNAPSHOT</version>
     <packaging>pom</packaging>
-    <name>Banco de Preguntas Saber Pro - Corte 2</name>
+    <name>Banco de Preguntas Saber Pro - Corte 3</name>
 
     <modules>
         <module>common-events</module>
+        <module>common-security</module>
         <module>api-gateway</module>
         <module>user-service</module>
         <module>question-service</module>
         <module>simulation-service</module>
         <module>tracking-service</module>
+        <module>review-service</module>
         <module>swing-client</module>
     </modules>
 
@@ -51,6 +53,11 @@
                 <version>${project.version}</version>
             </dependency>
             <dependency>
+                <groupId>co.edu.unicauca.saberpro</groupId>
+                <artifactId>common-security</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>org.springdoc</groupId>
                 <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
                 <version>${springdoc.version}</version>
@@ -74,6 +81,12 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-failsafe-plugin</artifactId>
+                    <configuration>
+                        <systemPropertyVariables>
+                            <!-- Docker Engine 29 ya no acepta la API 1.32 que usa Testcontainers por defecto -->
+                            <api.version>1.44</api.version>
+                        </systemPropertyVariables>
+                    </configuration>
                     <executions>
                         <execution>
                             <goals>

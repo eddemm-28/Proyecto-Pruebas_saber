@@ -1,9 +1,12 @@
 package co.edu.unicauca.saberpro.gateway.filter;
 
+import co.edu.unicauca.saberpro.security.TokenClaims;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.core.Ordered;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.server.reactive.ServerHttpRequest;
+import org.springframework.http.server.reactive.ServerHttpRequestDecorator;
 import org.springframework.security.core.context.ReactiveSecurityContextHolder;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -12,12 +15,12 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 
+import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Propagación de identidad: elimina cualquier cabecera {@code X-User-*} que venga del cliente
- * (evita suplantación) y la reinyecta desde el JWT ya validado. Además asegura un
- * {@code X-Correlation-Id} para trazar la petición entre servicios y eventos.
+ * Quita las cabeceras X-User-* que mande el cliente (para que nadie se haga pasar por otro)
+ * y las vuelve a poner con los datos del token ya validado. Tambien asegura un X-Correlation-Id.
  */
 @Component
 public class UserHeadersGlobalFilter implements GlobalFilter, Ordered {
@@ -29,34 +32,43 @@ public class UserHeadersGlobalFilter implements GlobalFilter, Ordered {
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
-        String correlationId = exchange.getRequest().getHeaders().getFirst(CORRELATION_ID);
-        String cid = (correlationId == null || correlationId.isBlank()) ? UUID.randomUUID().toString() : correlationId;
+        String incoming = exchange.getRequest().getHeaders().getFirst(CORRELATION_ID);
+        String cid = (incoming == null || incoming.isBlank()) ? UUID.randomUUID().toString() : incoming;
 
         return ReactiveSecurityContextHolder.getContext()
                 .map(SecurityContext::getAuthentication)
                 .filter(JwtAuthenticationToken.class::isInstance)
-                .map(auth -> ((JwtAuthenticationToken) auth).getToken())
-                .map(jwt -> withHeaders(exchange, cid, jwt))
-                .switchIfEmpty(Mono.fromSupplier(() -> withHeaders(exchange, cid, null)))
-                .flatMap(chain::filter);
+                .map(auth -> Optional.of(((JwtAuthenticationToken) auth).getToken()))
+                .defaultIfEmpty(Optional.empty())
+                .flatMap(jwt -> chain.filter(withHeaders(exchange, cid, jwt.orElse(null))));
     }
 
     private ServerWebExchange withHeaders(ServerWebExchange exchange, String cid, Jwt jwt) {
-        ServerHttpRequest request = exchange.getRequest().mutate()
-                .headers(h -> {
-                    h.remove(USER_ID);
-                    h.remove(USER_LOGIN);
-                    h.remove(USER_ROLE);
-                    h.set(CORRELATION_ID, cid);
-                    if (jwt != null) {
-                        h.set(USER_ID, jwt.getSubject());
-                        h.set(USER_LOGIN, String.valueOf(jwt.getClaimAsString("login")));
-                        h.set(USER_ROLE, String.valueOf(jwt.getClaimAsString("role")));
-                    }
-                })
-                .build();
+        HttpHeaders headers = new HttpHeaders();
+        headers.putAll(exchange.getRequest().getHeaders());
+        headers.remove(USER_ID);
+        headers.remove(USER_LOGIN);
+        headers.remove(USER_ROLE);
+        headers.set(CORRELATION_ID, cid);
+        if (jwt != null) {
+            headers.set(USER_ID, jwt.getSubject());
+            setIfPresent(headers, USER_LOGIN, TokenClaims.login(jwt));
+            setIfPresent(headers, USER_ROLE, TokenClaims.primaryRole(jwt));
+        }
+        ServerHttpRequest request = new ServerHttpRequestDecorator(exchange.getRequest()) {
+            @Override
+            public HttpHeaders getHeaders() {
+                return HttpHeaders.readOnlyHttpHeaders(headers);
+            }
+        };
         exchange.getResponse().getHeaders().set(CORRELATION_ID, cid);
         return exchange.mutate().request(request).build();
+    }
+
+    private static void setIfPresent(HttpHeaders h, String name, String value) {
+        if (value != null) {
+            h.set(name, value);
+        }
     }
 
     @Override
@@ -64,3 +76,4 @@ public class UserHeadersGlobalFilter implements GlobalFilter, Ordered {
         return Ordered.HIGHEST_PRECEDENCE + 10;
     }
 }
+

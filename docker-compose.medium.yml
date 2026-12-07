@@ -1,0 +1,61 @@
+# Usar junto a docker-compose.yml.
+services:
+  db-keycloak:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?Define KEYCLOAK_DB_PASSWORD}
+    volumes: [keycloak-db-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak -d keycloak"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [saberpro-net]
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0.7
+    command: [start, --http-enabled=true, --hostname=http://keycloak:8080, --import-realm]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://db-keycloak:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?Define KEYCLOAK_DB_PASSWORD}
+      KEYCLOAK_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:?Define KEYCLOAK_CLIENT_SECRET}
+    volumes:
+      - ./keycloak/realm-saberpro.json:/opt/keycloak/data/import/saberpro-realm.json:ro
+    depends_on:
+      db-keycloak: { condition: service_healthy }
+    restart: unless-stopped
+    networks: [saberpro-net]
+  user-service:
+    environment:
+      IDP_PROVIDER: keycloak
+      JWK_SET_URI: http://keycloak:8080/realms/saberpro/protocol/openid-connect/certs
+      JWT_ISSUER: http://keycloak:8080/realms/saberpro
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:?Define KEYCLOAK_CLIENT_SECRET}
+    depends_on:
+      keycloak: { condition: service_started }
+  api-gateway:
+    environment:
+      JWK_SET_URI: http://keycloak:8080/realms/saberpro/protocol/openid-connect/certs
+      JWT_ISSUER: http://keycloak:8080/realms/saberpro
+  question-service:
+    environment:
+      JWK_SET_URI: http://keycloak:8080/realms/saberpro/protocol/openid-connect/certs
+      JWT_ISSUER: http://keycloak:8080/realms/saberpro
+  simulation-service:
+    environment:
+      JWK_SET_URI: http://keycloak:8080/realms/saberpro/protocol/openid-connect/certs
+      JWT_ISSUER: http://keycloak:8080/realms/saberpro
+  tracking-service:
+    environment:
+      JWK_SET_URI: http://keycloak:8080/realms/saberpro/protocol/openid-connect/certs
+      JWT_ISSUER: http://keycloak:8080/realms/saberpro
+  review-service:
+    environment:
+      JWK_SET_URI: http://keycloak:8080/realms/saberpro/protocol/openid-connect/certs
+      JWT_ISSUER: http://keycloak:8080/realms/saberpro
+volumes:
+  keycloak-db-data:

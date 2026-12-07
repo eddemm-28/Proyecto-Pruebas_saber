@@ -25,10 +25,16 @@ spring:
         - id: tracking
           uri: ${TRACKING_SERVICE_URL:http://localhost:8084}
           predicates: [ "Path=/api/tracking/**" ]
+        - id: reviews
+          uri: ${REVIEW_SERVICE_URL:http://localhost:8085}
+          predicates: [ "Path=/api/reviews/**" ]
 
+# Corte 3: los tokens los firma Keycloak (RS256). El gateway solo necesita las claves publicas (JWKS).
+# En el despliegue pequeno sin Keycloak se apunta al JWKS del user-service (proveedor local).
 security:
   jwt:
-    secret: ${JWT_SECRET:dev-secret-dev-secret-dev-secret-0123456789}
+    jwk-set-uri: ${JWK_SET_URI:http://localhost:8180/realms/saberpro/protocol/openid-connect/certs}
+    issuer: ${JWT_ISSUER:}
 
 management:
   endpoints.web.exposure.include: health,info,gateway

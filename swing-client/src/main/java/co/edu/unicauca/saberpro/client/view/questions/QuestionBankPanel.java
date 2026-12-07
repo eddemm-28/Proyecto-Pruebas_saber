@@ -33,6 +33,7 @@ import static co.edu.unicauca.saberpro.client.view.UiKit.ListTableModel.col;
 public class QuestionBankPanel extends JPanel implements Observer {
 
     private static final int PAGE_SIZE = 15;
+    private static final java.util.Set<String> REVIEW_ACTIONS = java.util.Set.of("START_REVIEW", "APPROVE", "REJECT");
 
     private final AppContext ctx;
     private final boolean onlyMine;
@@ -178,8 +179,17 @@ public class QuestionBankPanel extends JPanel implements Observer {
             JButton view = new JButton("Ver / editar");
             view.addActionListener(e -> openSelected());
             actionsPanel.add(view);
+            if (ctx.session().hasRole("ADMINISTRADOR", "AUTOR")) {
+                JButton hist = new JButton("Historial de revisión");
+                hist.addActionListener(e -> Async.run(() -> ctx.reviews().history(s.id()),
+                        rounds -> co.edu.unicauca.saberpro.client.view.reviews.ReviewHistory.show(this, s.code(), rounds),
+                        err -> UiKit.showError(this, err)));
+                actionsPanel.add(hist);
+            }
             Async.run(() -> ctx.questions().get(s.id()), q -> {
                 for (String action : Catalogs.ACTIONS.keySet()) {
+                    // la revisión ya no se hace a mano: la maneja el review-service (pestaña Revisión por pares)
+                    if (REVIEW_ACTIONS.contains(action)) continue;
                     if (q.allowedActions() != null && q.allowedActions().contains(action)) {
                         JButton b = new JButton(Catalogs.ACTIONS.get(action));
                         b.addActionListener(e -> runAction(q, action));

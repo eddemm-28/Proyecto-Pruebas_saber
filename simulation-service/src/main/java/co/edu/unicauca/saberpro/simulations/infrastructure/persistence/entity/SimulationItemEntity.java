@@ -1,5 +1,7 @@
 package co.edu.unicauca.saberpro.simulations.infrastructure.persistence.entity;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -38,9 +40,11 @@ public class SimulationItemEntity {
     public String difficulty;
 
     @Column(name = "correct_option", nullable = false, length = 1)
+    @JdbcTypeCode(SqlTypes.CHAR)
     public String correctOption;
 
     @Column(name = "selected_option", length = 1)
+    @JdbcTypeCode(SqlTypes.CHAR)
     public String selectedOption;
 
     @Column(name = "is_correct")

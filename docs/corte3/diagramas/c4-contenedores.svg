@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+<rect width="100%" height="100%" fill="white"/>
+<polyline points="285,50 415,50" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="415.0,50.0 403.4,55.8 403.4,44.2" fill="#52728d"/>
+<text x="350" y="30" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="18" font-weight="normal" fill="#182d43">HTTP / JWT</text>
+<polyline points="685,50 815,50" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="815.0,50.0 803.4,55.8 803.4,44.2" fill="#52728d"/>
+<text x="750" y="30" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="18" font-weight="normal" fill="#182d43">JWKS</text>
+<polyline points="550,95 550,150" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="550.0,150.0 544.2,138.4 555.8,138.4" fill="#52728d"/>
+<text x="650" y="120" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="18" font-weight="normal" fill="#182d43">REST / JWT</text>
+<polyline points="550,150 110,150 110,215" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="110.0,215.0 104.2,203.4 115.8,203.4" fill="#52728d"/>
+<polyline points="550,150 330,150 330,215" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="330.0,215.0 324.2,203.4 335.8,203.4" fill="#52728d"/>
+<polyline points="550,150 550,150 550,215" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="550.0,215.0 544.2,203.4 555.8,203.4" fill="#52728d"/>
+<polyline points="550,150 770,150 770,215" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="770.0,215.0 764.2,203.4 775.8,203.4" fill="#52728d"/>
+<polyline points="550,150 990,150 990,215" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="990.0,215.0 984.2,203.4 995.8,203.4" fill="#52728d"/>
+<polyline points="110,300 110,350" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="110.0,350.0 104.2,338.4 115.8,338.4" fill="#52728d"/>
+<polyline points="330,300 330,350" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="330.0,350.0 324.2,338.4 335.8,338.4" fill="#52728d"/>
+<polyline points="550,300 550,350" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="550.0,350.0 544.2,338.4 555.8,338.4" fill="#52728d"/>
+<polyline points="770,300 770,350" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="770.0,350.0 764.2,338.4 775.8,338.4" fill="#52728d"/>
+<polyline points="990,300 990,350" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="990.0,350.0 984.2,338.4 995.8,338.4" fill="#52728d"/>
+<polyline points="403,300 439,321 439,448 480,448 480,465" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="480.0,465.0 474.2,453.4 485.8,453.4" fill="#52728d"/>
+<polyline points="623,300 659,321 659,448 535,448 535,465" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="535.0,465.0 529.2,453.4 540.8,453.4" fill="#52728d"/>
+<polyline points="843,300 879,321 879,448 590,448 590,465" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="590.0,465.0 584.2,453.4 595.8,453.4" fill="#52728d"/>
+<polyline points="1063,300 1099,321 1099,448 645,448 645,465" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="645.0,465.0 639.2,453.4 650.8,453.4" fill="#52728d"/>
+<polyline points="40,215 40,185 1050,185 1050,95" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="1050.0,95.0 1055.8,106.6 1044.2,106.6" fill="#52728d"/>
+<text x="810" y="177" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="18" font-weight="normal" fill="#182d43">Identidad en mediano y grande</text>
+<rect x="20" y="10" width="265" height="85" rx="12" fill="#eaf3fa" stroke="#52728d" stroke-width="2"/>
+<text x="152.5" y="39" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="25" font-weight="bold" fill="#182d43">Cliente Swing</text>
+<text x="152.5" y="69" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="19" font-weight="normal" fill="#182d43">Interfaz de escritorio</text>
+<rect x="415" y="10" width="270" height="85" rx="12" fill="#eaf3fa" stroke="#52728d" stroke-width="2"/>
+<text x="550.0" y="39" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="25" font-weight="bold" fill="#182d43">API Gateway</text>
+<text x="550.0" y="69" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="19" font-weight="normal" fill="#182d43">Spring Cloud Gateway</text>
+<rect x="815" y="10" width="265" height="85" rx="12" fill="#eaf3fa" stroke="#52728d" stroke-width="2"/>
+<text x="947.5" y="39" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="25" font-weight="bold" fill="#182d43">Keycloak</text>
+<text x="947.5" y="69" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="19" font-weight="normal" fill="#182d43">Mediano y grande</text>
+<rect x="10" y="215" width="200" height="85" rx="12" fill="#eaf3fa" stroke="#52728d" stroke-width="2"/>
+<text x="110.0" y="244" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="25" font-weight="bold" fill="#182d43">Usuarios</text>
+<text x="110.0" y="274" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="19" font-weight="normal" fill="#182d43">user-service</text>
+<rect x="230" y="215" width="200" height="85" rx="12" fill="#eaf3fa" stroke="#52728d" stroke-width="2"/>
+<text x="330.0" y="244" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="25" font-weight="bold" fill="#182d43">Preguntas</text>
+<text x="330.0" y="274" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="19" font-weight="normal" fill="#182d43">question-service</text>
+<rect x="450" y="215" width="200" height="85" rx="12" fill="#eaf3fa" stroke="#52728d" stroke-width="2"/>
+<text x="550.0" y="244" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="25" font-weight="bold" fill="#182d43">Revisión</text>
+<text x="550.0" y="274" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="19" font-weight="normal" fill="#182d43">review-service</text>
+<rect x="670" y="215" width="200" height="85" rx="12" fill="#eaf3fa" stroke="#52728d" stroke-width="2"/>
+<text x="770.0" y="244" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="25" font-weight="bold" fill="#182d43">Simulacros</text>
+<text x="770.0" y="274" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="19" font-weight="normal" fill="#182d43">simulation-service</text>
+<rect x="890" y="215" width="200" height="85" rx="12" fill="#eaf3fa" stroke="#52728d" stroke-width="2"/>
+<text x="990.0" y="244" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="25" font-weight="bold" fill="#182d43">Seguimiento</text>
+<text x="990.0" y="274" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="19" font-weight="normal" fill="#182d43">tracking-service</text>
+<rect x="12" y="350" width="196" height="85" rx="12" fill="#eaf3fa" stroke="#52728d" stroke-width="2"/>
+<text x="110.0" y="379" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="25" font-weight="bold" fill="#182d43">PostgreSQL</text>
+<text x="110.0" y="409" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="19" font-weight="normal" fill="#182d43">db_users</text>
+<rect x="232" y="350" width="196" height="85" rx="12" fill="#eaf3fa" stroke="#52728d" stroke-width="2"/>
+<text x="330.0" y="379" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="25" font-weight="bold" fill="#182d43">PostgreSQL</text>
+<text x="330.0" y="409" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="19" font-weight="normal" fill="#182d43">db_questions</text>
+<rect x="452" y="350" width="196" height="85" rx="12" fill="#eaf3fa" stroke="#52728d" stroke-width="2"/>
+<text x="550.0" y="379" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="25" font-weight="bold" fill="#182d43">PostgreSQL</text>
+<text x="550.0" y="409" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="19" font-weight="normal" fill="#182d43">db_reviews</text>
+<rect x="672" y="350" width="196" height="85" rx="12" fill="#eaf3fa" stroke="#52728d" stroke-width="2"/>
+<text x="770.0" y="379" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="25" font-weight="bold" fill="#182d43">PostgreSQL</text>
+<text x="770.0" y="409" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="19" font-weight="normal" fill="#182d43">db_simulations</text>
+<rect x="892" y="350" width="196" height="85" rx="12" fill="#eaf3fa" stroke="#52728d" stroke-width="2"/>
+<text x="990.0" y="379" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="25" font-weight="bold" fill="#182d43">PostgreSQL</text>
+<text x="990.0" y="409" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="19" font-weight="normal" fill="#182d43">db_tracking</text>
+<rect x="415" y="465" width="270" height="85" rx="12" fill="#eaf3fa" stroke="#52728d" stroke-width="2"/>
+<text x="550.0" y="494" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="25" font-weight="bold" fill="#182d43">RabbitMQ</text>
+<text x="550.0" y="524" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="19" font-weight="normal" fill="#182d43">Eventos de dominio</text>
+</svg>

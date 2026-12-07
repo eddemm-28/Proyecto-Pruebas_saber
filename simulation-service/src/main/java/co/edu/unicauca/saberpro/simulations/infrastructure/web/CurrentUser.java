@@ -1,5 +1,6 @@
 package co.edu.unicauca.saberpro.simulations.infrastructure.web;
 
+import co.edu.unicauca.saberpro.security.TokenClaims;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
@@ -13,6 +14,6 @@ record CurrentUser(UUID id, String login, String role) {
             throw new IllegalStateException("Se esperaba autenticación JWT");
         }
         Jwt jwt = token.getToken();
-        return new CurrentUser(UUID.fromString(jwt.getSubject()), jwt.getClaimAsString("login"), jwt.getClaimAsString("role"));
+        return new CurrentUser(UUID.fromString(jwt.getSubject()), TokenClaims.login(jwt), TokenClaims.primaryRole(jwt));
     }
 }

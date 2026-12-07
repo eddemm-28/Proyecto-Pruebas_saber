@@ -6,6 +6,7 @@ import co.edu.unicauca.saberpro.client.model.Dtos;
 import co.edu.unicauca.saberpro.client.model.Session;
 import co.edu.unicauca.saberpro.client.observer.Observer;
 import co.edu.unicauca.saberpro.client.view.questions.QuestionBankPanel;
+import co.edu.unicauca.saberpro.client.view.reviews.ReviewPanel;
 import co.edu.unicauca.saberpro.client.view.simulation.SimulationPanel;
 import co.edu.unicauca.saberpro.client.view.tracking.ReportsPanel;
 import co.edu.unicauca.saberpro.client.view.tracking.StudentProgressPanel;
@@ -50,11 +51,15 @@ public class MainFrame extends JFrame {
         switch (user.role()) {
             case "ADMINISTRADOR" -> {
                 tabs.addTab("Banco de preguntas", new QuestionBankPanel(ctx, false));
+                tabs.addTab("Revisión por pares", new ReviewPanel(ctx));
                 tabs.addTab("Usuarios y auditoría", new UserAdminPanel(ctx));
                 tabs.addTab("Reportes", new ReportsPanel(ctx));
             }
             case "AUTOR" -> tabs.addTab("Mis preguntas", new QuestionBankPanel(ctx, true));
-            case "REVISOR" -> tabs.addTab("Preguntas por revisar", new QuestionBankPanel(ctx, false));
+            case "REVISOR" -> {
+                tabs.addTab("Mis revisiones", new ReviewPanel(ctx));
+                tabs.addTab("Banco de preguntas", new QuestionBankPanel(ctx, false));
+            }
             case "DOCENTE" -> {
                 tabs.addTab("Reportes de rendimiento", new ReportsPanel(ctx));
                 tabs.addTab("Banco de preguntas", new QuestionBankPanel(ctx, false));

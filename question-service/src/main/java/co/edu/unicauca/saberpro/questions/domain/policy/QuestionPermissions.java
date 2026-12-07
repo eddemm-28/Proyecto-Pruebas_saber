@@ -15,8 +15,14 @@ public final class QuestionPermissions {
     public static final String AUTOR = "AUTOR";
     public static final String REVISOR = "REVISOR";
     public static final String DOCENTE = "DOCENTE";
+    /** Actor interno con el que se aplican las decisiones que llegan del review-service. */
+    public static final String SISTEMA = "SISTEMA";
 
-    private static final Set<String> REVIEW_ROLES = Set.of(ADMIN, REVISOR);
+    /**
+     * Desde el Corte 3 la revisión la conduce el review-service (HU05). Por REST solo el
+     * administrador puede forzar estas transiciones, como plan de contingencia.
+     */
+    private static final Set<String> REVIEW_ROLES = Set.of(ADMIN, SISTEMA);
     private static final Set<String> READ_ALL_ROLES = Set.of(ADMIN, REVISOR, DOCENTE);
     private static final Set<String> CREATE_ROLES = Set.of(ADMIN, AUTOR);
 
@@ -52,7 +58,7 @@ public final class QuestionPermissions {
             }
             case START_REVIEW, APPROVE, REJECT -> {
                 if (!REVIEW_ROLES.contains(role)) {
-                    throw new ForbiddenOperationException("Solo un revisor o administrador puede revisar preguntas.");
+                    throw new ForbiddenOperationException("La revisión se hace en el módulo de revisión por pares; solo un administrador puede forzarla.");
                 }
                 if (owner && action != QuestionAction.START_REVIEW) {
                     throw new ForbiddenOperationException("El autor no puede aprobar ni rechazar su propia pregunta.");

@@ -35,7 +35,7 @@ public class OutboxRelay {
         this.batchSize = batchSize;
     }
 
-    @Scheduled(fixedDelayString = "${outbox.relay-interval-ms:2000}", initialDelay = 5000)
+    @Scheduled(fixedDelayString = "${outbox.relay-interval-ms:2000}", initialDelayString = "${outbox.relay-initial-delay-ms:5000}")
     public void scheduledRelay() {
         relayPending();
     }

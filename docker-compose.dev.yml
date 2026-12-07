@@ -10,3 +10,6 @@ services:
   question-service:   { ports: ["8082:8082"] }
   simulation-service: { ports: ["8083:8083"] }
   tracking-service:   { ports: ["8084:8084"] }
+
+  db-reviews:        { ports: ["5437:5432"] }
+  review-service:    { ports: ["8085:8085"] }

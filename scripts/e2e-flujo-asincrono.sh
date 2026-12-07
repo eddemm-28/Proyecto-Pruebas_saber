@@ -12,10 +12,12 @@ log "1. Preparar usuarios"
 ADMIN=$(login "$ADMIN_LOGIN" "$ADMIN_PASSWORD"); expect 200 "login admin"
 ensure_user autor1 AUTOR "$ADMIN"
 ensure_user revisor1 REVISOR "$ADMIN"
+ensure_user revisor2 REVISOR "$ADMIN"
 ensure_user docente1 DOCENTE "$ADMIN"
 ensure_user "est$RUN" ESTUDIANTE "$ADMIN"
 AUTOR=$(login autor1 "$DEFAULT_PASSWORD")
 REVISOR=$(login revisor1 "$DEFAULT_PASSWORD")
+REVISOR2=$(login revisor2 "$DEFAULT_PASSWORD")
 DOCENTE=$(login docente1 "$DEFAULT_PASSWORD")
 EST=$(login "est$RUN" "$DEFAULT_PASSWORD")
 ok "Tokens obtenidos a través del api-gateway"
@@ -28,12 +30,12 @@ ok "Reglas de rol del gateway aplicadas"
 log "3. Validaciones estructurales (RF-08..RF-13)"
 bad=$(question_json "Inválida" "$COMP" "Tema" MEDIA A | jq '.options[3]="Todas las anteriores" | .context=""')
 api POST /api/questions "$AUTOR" "$bad" >/dev/null; expect 422 "pregunta inválida"
-ok "Pregunta inválida rechazada con 422: $(jq -r '.errors | length' /tmp/saberpro_body) errores"
+ok "Pregunta inválida rechazada con 422: $(jq -r '.errors | length' "$body_file") errores"
 
-log "4. Ciclo de vida y publicación de 3 preguntas (State + A19 + PreguntaPublicada)"
+log "4. Ciclo de vida y publicación de 3 preguntas (State + revisión por pares + PreguntaPublicada)"
 IDS=()
 for r in A B C; do
-  IDS+=("$(publish_question "$AUTOR" "$REVISOR" "$ADMIN" "$(question_json "E2E $r" "$COMP" "Tema E2E" MEDIA "$r")")")
+  IDS+=("$(publish_question "$AUTOR" "$REVISOR" "$REVISOR2" "$ADMIN" "$(question_json "E2E $r" "$COMP" "Tema E2E" MEDIA "$r")")")
 done
 ok "Publicadas: ${IDS[*]}"
 
@@ -86,3 +88,4 @@ wait_until "PreguntaArchivada en simulation-service" 30 catalog_shrunk
 ok "Catálogo con 2 preguntas disponibles"
 
 ok "E2E completo en $(( $(date +%s) - START )) s"
+

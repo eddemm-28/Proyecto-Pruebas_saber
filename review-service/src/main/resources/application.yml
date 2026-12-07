@@ -1,0 +1,56 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: review-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5437/db_reviews}
+    username: ${DB_USER:reviews_app}
+    password: ${DB_PASSWORD:reviews_pass}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:saberpro}
+    password: ${RABBITMQ_PASSWORD:saberpro123}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    listener:
+      simple:
+        acknowledge-mode: auto
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 1s
+          multiplier: 2
+
+security:
+  jwt:
+    jwk-set-uri: ${JWK_SET_URI:http://localhost:8180/realms/saberpro/protocol/openid-connect/certs}
+    issuer: ${JWT_ISSUER:}
+
+# RF-16 y RF-20
+review:
+  min-reviewers: ${REVIEW_MIN_REVIEWERS:2}
+  max-reviewers: ${REVIEW_MAX_REVIEWERS:3}
+  approval-threshold: ${REVIEW_APPROVAL_THRESHOLD:3.5}
+
+outbox:
+  relay-interval-ms: 2000
+  batch-size: 50
+
+management:
+  endpoints.web.exposure.include: health,info
+  endpoint.health.probes.enabled: true
+
+springdoc:
+  swagger-ui.path: /swagger-ui.html

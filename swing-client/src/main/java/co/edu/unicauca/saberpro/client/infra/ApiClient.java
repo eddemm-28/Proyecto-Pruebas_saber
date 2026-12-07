@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
 /**
@@ -35,6 +36,7 @@ public class ApiClient {
     private final String baseUrl;
     private final Supplier<String> tokenSupplier;
     private Runnable onUnauthorized = () -> { };
+    private BooleanSupplier tokenRefresher = () -> false;
 
     public ApiClient(String baseUrl, Supplier<String> tokenSupplier) {
         this(HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build(), baseUrl, tokenSupplier);
@@ -57,6 +59,11 @@ public class ApiClient {
     /** Callback cuando el token expira (401): la UI vuelve al login. */
     public void setOnUnauthorized(Runnable onUnauthorized) {
         this.onUnauthorized = onUnauthorized == null ? () -> { } : onUnauthorized;
+    }
+
+    /** Se llama ante un 401: si logra renovar el token, la petición se repite una vez. */
+    public void setTokenRefresher(BooleanSupplier tokenRefresher) {
+        this.tokenRefresher = tokenRefresher == null ? () -> false : tokenRefresher;
     }
 
     public String baseUrl() {
@@ -106,6 +113,10 @@ public class ApiClient {
 
     private <T> T send(String method, String path, Object body, JavaType type) {
         HttpResponse<String> resp = execute(method, path, body);
+        if (resp.statusCode() == 401 && tokenSupplier.get() != null && !path.startsWith("/api/auth/")
+                && tokenRefresher.getAsBoolean()) {
+            resp = execute(method, path, body);
+        }
         int status = resp.statusCode();
         if (status >= 200 && status < 300) {
             if (type == null || status == 204 || resp.body() == null || resp.body().isBlank()) {

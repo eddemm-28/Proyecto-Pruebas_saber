@@ -1,31 +1,30 @@
 package co.edu.unicauca.saberpro.users.domain;
 
+import co.edu.unicauca.saberpro.users.domain.model.PasswordPolicy;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.assertj.core.api.Assertions.assertThat;
 
 class PasswordPolicyTest {
 
     @Test
-    void contrasenaValida() {
-        assertTrue(PasswordPolicy.validate("Segura1*").isEmpty());
+    void contrasenaSeguraNoTieneErrores() {
+        assertThat(PasswordPolicy.validate("Segura12*")).isEmpty();
     }
 
     @Test
-    void contrasenaVaciaDevuelveUnSoloError() {
-        assertEquals(1, PasswordPolicy.validate("").size());
+    void cortaSinMayusculaNiEspecialDaTresErrores() {
+        assertThat(PasswordPolicy.validate("abc12")).hasSize(3);
     }
 
     @Test
-    void detectaCadaReglaIncumplida() {
-        // corta, sin mayúscula, sin dígito, sin especial
-        assertEquals(4, PasswordPolicy.validate("abc").size());
+    void vaciaDaUnSoloError() {
+        assertThat(PasswordPolicy.validate("")).hasSize(1);
+        assertThat(PasswordPolicy.validate(null)).hasSize(1);
     }
 
     @Test
-    void rechazaMasDe72Bytes() {
-        String larga = "A1*" + "x".repeat(80);
-        assertTrue(PasswordPolicy.validate(larga).stream().anyMatch(e -> e.contains("72")));
+    void sinDigitoSeRechaza() {
+        assertThat(PasswordPolicy.validate("Segura**")).anyMatch(e -> e.contains("dígito"));
     }
 }

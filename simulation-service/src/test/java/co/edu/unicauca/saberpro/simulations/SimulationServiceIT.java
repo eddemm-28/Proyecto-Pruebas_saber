@@ -50,13 +50,13 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest(properties = {"outbox.relay-interval-ms=600000", "simulation.expiration-check-ms=600000"})
 @AutoConfigureMockMvc
 @Testcontainers(disabledWithoutDocker = true)
-@TestPropertySource(properties = "security.jwt.secret=test-secret-test-secret-test-secret-123456")
+@TestPropertySource(properties = "security.jwt.jwk-set-uri=http://localhost:1/certs")
 class SimulationServiceIT {
 
     @Container @ServiceConnection
     static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16-alpine");
     @Container @ServiceConnection
-    static RabbitMQContainer rabbit = new RabbitMQContainer("rabbitmq:3.13-management-alpine");
+    static RabbitMQContainer rabbit = new RabbitMQContainer("rabbitmq:3-management");
 
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper json;
@@ -124,7 +124,7 @@ class SimulationServiceIT {
     }
 
     private MockHttpServletRequestBuilder as(MockHttpServletRequestBuilder req) {
-        return req.with(jwt().jwt(j -> j.subject(studentId.toString()).claim("login", "est-it").claim("role", "ESTUDIANTE"))
+        return req.with(jwt().jwt(j -> j.subject(studentId.toString()).claim("preferred_username", "est-it").claim("realm_access", java.util.Map.of("roles", java.util.List.of("ESTUDIANTE"))))
                 .authorities(new SimpleGrantedAuthority("ROLE_ESTUDIANTE")));
     }
 }

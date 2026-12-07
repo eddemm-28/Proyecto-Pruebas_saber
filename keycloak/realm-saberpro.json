@@ -1,0 +1,58 @@
+{
+  "realm": "saberpro",
+  "enabled": true,
+  "accessTokenLifespan": 300,
+  "registrationAllowed": false,
+  "sslRequired": "external",
+  "passwordPolicy": "length(8) and upperCase(1) and digits(1) and specialChars(1)",
+  "roles": {
+    "realm": [
+      {
+        "name": "ADMINISTRADOR"
+      },
+      {
+        "name": "AUTOR"
+      },
+      {
+        "name": "REVISOR"
+      },
+      {
+        "name": "DOCENTE"
+      },
+      {
+        "name": "ESTUDIANTE"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "saberpro-backend",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "${KEYCLOAK_CLIENT_SECRET}",
+      "serviceAccountsEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": false,
+      "defaultClientScopes": [
+        "basic",
+        "profile",
+        "email",
+        "roles"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-saberpro-backend",
+      "enabled": true,
+      "serviceAccountClientId": "saberpro-backend",
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-realm"
+        ]
+      }
+    }
+  ]
+}
+

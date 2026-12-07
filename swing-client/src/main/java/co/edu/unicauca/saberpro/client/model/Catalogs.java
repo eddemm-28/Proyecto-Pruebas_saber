@@ -36,6 +36,24 @@ public final class Catalogs {
             "SUBMIT", "Enviar a revisión", "START_REVIEW", "Iniciar revisión", "APPROVE", "Aprobar",
             "REJECT", "Rechazar", "RETURN_TO_DRAFT", "Devolver a borrador", "PUBLISH", "Publicar", "ARCHIVE", "Archivar");
 
+    /** Revisión por pares (HU05). */
+    public static final Map<String, String> REVIEW_STATES = ordered(
+            "PENDIENTE_ASIGNACION", "Pendiente de asignación", "EN_CURSO", "En curso",
+            "PENDIENTE_DECISION", "Pendiente de decisión", "APROBADA", "Aprobada", "RECHAZADA", "Rechazada");
+
+    public static final Map<String, String> OBSERVATION_FIELDS = ordered(
+            "GENERAL", "General", "CONTEXTO", "Contexto", "ENUNCIADO", "Enunciado", "OPCION_A", "Opción A",
+            "OPCION_B", "Opción B", "OPCION_C", "Opción C", "OPCION_D", "Opción D",
+            "RESPUESTA_CORRECTA", "Respuesta correcta", "JUSTIFICACION", "Justificación",
+            "BIBLIOGRAFIA", "Bibliografía", "CLASIFICACION", "Clasificación", "MULTIMEDIA", "Recurso multimedia");
+
+    public static final Map<String, String> SEVERITIES = ordered("MENOR", "Menor", "MAYOR", "Mayor", "CRITICA", "Crítica");
+
+    public static final Map<String, String> DECISION_RULES = ordered(
+            "CRITERIO_CRITICO", "Criterio crítico incumplido", "RECHAZO_UNANIME", "Rechazo de todos los revisores",
+            "PUNTAJE_Y_MAYORIA", "Puntaje y mayoría", "DESEMPATE_ADMIN", "Sin consenso",
+            "DECISION_ADMIN", "Decisión del administrador");
+
     public static final Map<String, String> ACTION_PATHS = ordered(
             "SUBMIT", "submit", "START_REVIEW", "start-review", "APPROVE", "approve", "REJECT", "reject",
             "RETURN_TO_DRAFT", "return-to-draft", "PUBLISH", "publish", "ARCHIVE", "archive");

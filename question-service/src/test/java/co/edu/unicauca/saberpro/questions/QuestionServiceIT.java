@@ -1,8 +1,13 @@
 package co.edu.unicauca.saberpro.questions;
 
+import co.edu.unicauca.saberpro.events.EventEnvelope;
 import co.edu.unicauca.saberpro.events.EventTopology;
-import co.edu.unicauca.saberpro.questions.outbox.OutboxEventRepository;
-import co.edu.unicauca.saberpro.questions.outbox.OutboxRelay;
+import co.edu.unicauca.saberpro.events.EventTypes;
+import co.edu.unicauca.saberpro.events.messaging.EventPublisher;
+import co.edu.unicauca.saberpro.events.payload.RevisionCompletadaEvent;
+import co.edu.unicauca.saberpro.events.payload.RevisionIniciadaEvent;
+import co.edu.unicauca.saberpro.questions.infrastructure.messaging.OutboxRelay;
+import co.edu.unicauca.saberpro.questions.infrastructure.persistence.repository.OutboxEventRepository;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -27,6 +32,8 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -39,13 +46,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * A22: integración real PostgreSQL + RabbitMQ. Recorre el ciclo de vida completo y verifica
- * que {@code PreguntaPublicada} sale por el outbox hasta una cola de RabbitMQ.
+ * Integración real con PostgreSQL y RabbitMQ. Recorre el ciclo de vida completo: la revisión
+ * llega como eventos del review-service por RabbitMQ y {@code PreguntaPublicada} sale por el
+ * outbox hasta una cola.
  */
-@SpringBootTest(properties = "outbox.relay-interval-ms=600000")
+@SpringBootTest(properties = {"outbox.relay-interval-ms=600000", "outbox.relay-initial-delay-ms=600000"})
 @AutoConfigureMockMvc
 @Testcontainers(disabledWithoutDocker = true)
-@TestPropertySource(properties = "security.jwt.secret=test-secret-test-secret-test-secret-123456")
+@TestPropertySource(properties = "security.jwt.jwk-set-uri=http://localhost:1/certs")
 class QuestionServiceIT {
 
     @Container
@@ -54,7 +62,7 @@ class QuestionServiceIT {
 
     @Container
     @ServiceConnection
-    static RabbitMQContainer rabbit = new RabbitMQContainer("rabbitmq:3.13-management-alpine");
+    static RabbitMQContainer rabbit = new RabbitMQContainer("rabbitmq:3-management");
 
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper json;
@@ -62,6 +70,7 @@ class QuestionServiceIT {
     @Autowired OutboxEventRepository outbox;
     @Autowired AmqpAdmin amqpAdmin;
     @Autowired RabbitTemplate rabbitTemplate;
+    @Autowired EventPublisher events;
 
     private final UUID autorId = UUID.randomUUID();
     private final UUID revisorId = UUID.randomUUID();
@@ -73,6 +82,11 @@ class QuestionServiceIT {
         amqpAdmin.declareQueue(probe);
         amqpAdmin.declareBinding(BindingBuilder.bind(probe).to(new TopicExchange(EventTopology.EXCHANGE))
                 .with(EventTopology.RK_QUESTION_PUBLISHED));
+        // hace las veces de la cola del review-service
+        Queue submitted = new Queue("it.question-submitted.probe", false, false, true);
+        amqpAdmin.declareQueue(submitted);
+        amqpAdmin.declareBinding(BindingBuilder.bind(submitted).to(new TopicExchange(EventTopology.EXCHANGE))
+                .with(EventTopology.RK_QUESTION_SUBMITTED));
 
         String body = json.writeValueAsString(TestQuestions.valid());
         String created = mvc.perform(as(post("/api/questions"), autorId, "autor1", "AUTOR")
@@ -94,16 +108,27 @@ class QuestionServiceIT {
         // Ya no es editable
         mvc.perform(as(put("/api/questions/" + id), autorId, "autor1", "AUTOR")
                 .contentType(MediaType.APPLICATION_JSON).content(body)).andExpect(status().isConflict());
-        mvc.perform(as(post("/api/questions/" + id + "/start-review"), revisorId, "rev1", "REVISOR")).andExpect(status().isOk());
-        mvc.perform(as(post("/api/questions/" + id + "/approve"), revisorId, "rev1", "REVISOR")).andExpect(status().isOk());
+        // Desde el Corte 3 el revisor no cambia el estado por REST: lo hace el review-service
+        mvc.perform(as(post("/api/questions/" + id + "/start-review"), revisorId, "rev1", "REVISOR")).andExpect(status().isForbidden());
+
+        UUID questionId = UUID.fromString(id);
+        UUID reviewId = UUID.randomUUID();
+        events.publish(EventTopology.RK_REVIEW_STARTED, EventEnvelope.of(UUID.randomUUID(), EventTypes.REVISION_INICIADA,
+                "review-service", "it", new RevisionIniciadaEvent(reviewId, questionId, 1, List.of("rev1", "rev2"), "admin", Instant.now())));
+        waitForState(id, "EN_REVISION");
+        events.publish(EventTopology.RK_REVIEW_COMPLETED, EventEnvelope.of(UUID.randomUUID(), EventTypes.REVISION_COMPLETADA,
+                "review-service", "it", new RevisionCompletadaEvent(reviewId, questionId, 1, RevisionCompletadaEvent.APROBADA,
+                        "Cumple el formato", 4.5, "regla de mayoría", Instant.now())));
+        waitForState(id, "APROBADA");
         // Un revisor no puede publicar
         mvc.perform(as(post("/api/questions/" + id + "/publish"), revisorId, "rev1", "REVISOR")).andExpect(status().isForbidden());
         mvc.perform(as(post("/api/questions/" + id + "/publish"), adminId, "admin", "ADMINISTRADOR"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.state").value("PUBLICADA"));
 
-        assertEquals(1, outbox.countByPublishedAtIsNull());
-        assertEquals(1, relay.relayPending());
+        // PreguntaEnviadaARevision + PreguntaPublicada
+        assertEquals(2, outbox.countByPublishedAtIsNull());
+        assertEquals(2, relay.relayPending());
         assertEquals(0, outbox.countByPublishedAtIsNull());
 
         Message msg = rabbitTemplate.receive(probe.getName(), 5000);
@@ -126,8 +151,22 @@ class QuestionServiceIT {
                 .andExpect(jsonPath("$.errors").isArray());
     }
 
+    private void waitForState(String id, String expected) throws Exception {
+        String last = null;
+        for (int i = 0; i < 50; i++) {
+            String body = mvc.perform(as(get("/api/questions/" + id), adminId, "admin", "ADMINISTRADOR"))
+                    .andReturn().getResponse().getContentAsString();
+            last = json.readTree(body).get("state").asText();
+            if (expected.equals(last)) {
+                return;
+            }
+            Thread.sleep(200);
+        }
+        assertEquals(expected, last, "la pregunta no cambió de estado con el evento");
+    }
+
     private static MockHttpServletRequestBuilder as(MockHttpServletRequestBuilder req, UUID id, String login, String role) {
-        return req.with(jwt().jwt(j -> j.subject(id.toString()).claim("login", login).claim("role", role))
+        return req.with(jwt().jwt(j -> j.subject(id.toString()).claim("preferred_username", login).claim("realm_access", java.util.Map.of("roles", List.of(role))))
                 .authorities(new SimpleGrantedAuthority("ROLE_" + role)));
     }
 }

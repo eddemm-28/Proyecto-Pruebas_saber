@@ -1,5 +1,7 @@
 package co.edu.unicauca.saberpro.simulations.infrastructure.persistence.entity;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
@@ -40,6 +42,7 @@ public class QuestionReplicaEntity {
     public List<OptionEmbeddable> options = new ArrayList<>();
 
     @Column(name = "correct_option", nullable = false, length = 1)
+    @JdbcTypeCode(SqlTypes.CHAR)
     public String correctOption;
 
     @Column(columnDefinition = "text")
@@ -72,6 +75,7 @@ public class QuestionReplicaEntity {
     @Embeddable
     public static class OptionEmbeddable {
         @Column(name = "label", length = 1, nullable = false)
+        @JdbcTypeCode(SqlTypes.CHAR)
         public String label;
 
         @Column(name = "text", nullable = false, columnDefinition = "text")

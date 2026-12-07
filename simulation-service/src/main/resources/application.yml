@@ -37,7 +37,8 @@ spring:
 
 security:
   jwt:
-    secret: ${JWT_SECRET:dev-secret-dev-secret-dev-secret-0123456789}
+    jwk-set-uri: ${JWK_SET_URI:http://localhost:8180/realms/saberpro/protocol/openid-connect/certs}
+    issuer: ${JWT_ISSUER:}
 
 simulation:
   grace-seconds: 2              # margen por latencia de red (RF-23)

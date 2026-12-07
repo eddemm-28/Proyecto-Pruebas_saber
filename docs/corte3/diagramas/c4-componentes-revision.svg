@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440">
+<rect width="100%" height="100%" fill="white"/>
+<polyline points="178,110 178,155 895,155 895,110" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="895.0,110.0 900.8,121.6 889.2,121.6" fill="#52728d"/>
+<text x="370" y="141" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="18" font-weight="normal" fill="#182d43">puerto de entrada</text>
+<polyline points="550,110 550,210 945,210 945,110" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="945.0,110.0 950.8,121.6 939.2,121.6" fill="#52728d"/>
+<text x="711" y="195" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="18" font-weight="normal" fill="#182d43">puerto de entrada</text>
+<polyline points="970,110 970,292 923,292 923,335" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="923.0,335.0 917.2,323.4 928.8,323.4" fill="#52728d"/>
+<text x="1013" y="272" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="18" font-weight="normal" fill="#182d43">aplica</text>
+<polyline points="885,110 885,275 178,275 178,335" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="178.0,335.0 172.2,323.4 183.8,323.4" fill="#52728d"/>
+<text x="355" y="259" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="18" font-weight="normal" fill="#182d43">puerto de persistencia</text>
+<polyline points="550,275 550,335" fill="none" stroke="#52728d" stroke-width="3"/>
+<polygon points="550.0,335.0 544.2,323.4 555.8,323.4" fill="#52728d"/>
+<text x="650" y="310" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="18" font-weight="normal" fill="#182d43">puerto de eventos</text>
+<rect x="25" y="20" width="305" height="90" rx="12" fill="#eaf3fa" stroke="#52728d" stroke-width="2"/>
+<text x="177.5" y="49" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="25" font-weight="bold" fill="#182d43">ReviewController</text>
+<text x="177.5" y="79" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="19" font-weight="normal" fill="#182d43">Adaptador REST</text>
+<rect x="397" y="20" width="305" height="90" rx="12" fill="#eaf3fa" stroke="#52728d" stroke-width="2"/>
+<text x="549.5" y="49" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="25" font-weight="bold" fill="#182d43">Consumidor AMQP</text>
+<text x="549.5" y="79" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="19" font-weight="normal" fill="#182d43">Abre la ronda</text>
+<rect x="770" y="20" width="305" height="90" rx="12" fill="#eaf3fa" stroke="#52728d" stroke-width="2"/>
+<text x="922.5" y="49" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="25" font-weight="bold" fill="#182d43">Aplicación</text>
+<text x="922.5" y="79" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="19" font-weight="normal" fill="#182d43">Asigna, evalúa y decide</text>
+<rect x="25" y="335" width="305" height="90" rx="12" fill="#eaf3fa" stroke="#52728d" stroke-width="2"/>
+<text x="177.5" y="364" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="25" font-weight="bold" fill="#182d43">Adaptador JPA</text>
+<text x="177.5" y="394" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="19" font-weight="normal" fill="#182d43">Rondas, evaluaciones y auditoría</text>
+<rect x="397" y="335" width="305" height="90" rx="12" fill="#eaf3fa" stroke="#52728d" stroke-width="2"/>
+<text x="549.5" y="364" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="25" font-weight="bold" fill="#182d43">Outbox</text>
+<text x="549.5" y="394" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="19" font-weight="normal" fill="#182d43">Publicación confirmada</text>
+<rect x="770" y="335" width="305" height="90" rx="12" fill="#eaf3fa" stroke="#52728d" stroke-width="2"/>
+<text x="922.5" y="364" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="25" font-weight="bold" fill="#182d43">Dominio</text>
+<text x="922.5" y="394" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-size="19" font-weight="normal" fill="#182d43">Formulario y reglas de decisión</text>
+</svg>

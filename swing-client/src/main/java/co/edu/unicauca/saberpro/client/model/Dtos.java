@@ -2,6 +2,7 @@ package co.edu.unicauca.saberpro.client.model;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
@@ -19,7 +20,15 @@ public final class Dtos {
     public record LoginRequest(String login, String password) {
     }
 
-    public record LoginResponse(String accessToken, String tokenType, long expiresIn, Instant expiresAt, User user) {
+    public record LoginResponse(String accessToken, String refreshToken, String tokenType, long expiresIn,
+                                Instant expiresAt, User user) {
+    }
+
+    public record RefreshRequest(String refreshToken) {
+    }
+
+    public record TokenResponse(String accessToken, String refreshToken, String tokenType, long expiresIn,
+                                Instant expiresAt) {
     }
 
     public record RegisterRequest(String login, String fullName, String email, String password) {
@@ -148,5 +157,57 @@ public final class Dtos {
     }
 
     public record TopicReportRow(String competence, String topic, long totalAnswers, long correctAnswers, double accuracy) {
+    }
+
+    // ------------------------------------------------------------ revisión por pares (Corte 3)
+
+    public record ReviewSummary(UUID id, UUID questionId, String questionCode, String questionTitle,
+                                String questionType, int round, String status, String statusName,
+                                List<String> reviewers, int pendingEvaluations, String assignedBy,
+                                Instant createdAt, Instant startedAt) {
+    }
+
+    public record ReviewQuestion(UUID questionId, String code, long version, UUID authorId, String authorLogin,
+                                 String title, String type, String context, String statement, List<Option> options,
+                                 String correctOption, String justification, String competence, String topic,
+                                 String subtopic, String difficulty) {
+    }
+
+    public record ReviewObservation(String field, String severity, String text) {
+    }
+
+    public record ReviewEvaluation(String reviewer, String verdict, Map<String, Integer> scores, double average,
+                                   List<ReviewObservation> observations, Instant submittedAt) {
+    }
+
+    public record ReviewDecision(String outcome, String reason, String rule, Double averageScore, String decidedBy,
+                                 Instant decidedAt) {
+    }
+
+    public record ReviewDetail(ReviewSummary summary, ReviewQuestion question, List<ReviewEvaluation> evaluations,
+                               ReviewDecision decision) {
+    }
+
+    public record ReviewerRef(UUID id, String login) {
+    }
+
+    public record AssignRequest(List<ReviewerRef> reviewers) {
+    }
+
+    public record Criterion(String code, String description, boolean critical) {
+    }
+
+    public record EvaluationForm(String questionType, String name, int minScore, int maxScore, int criticalFailScore,
+                                 List<Criterion> criteria, List<String> observationFields, List<String> severities) {
+    }
+
+    public record EvaluationRequest(Map<String, Integer> scores, String verdict, List<ReviewObservation> observations) {
+    }
+
+    public record DecisionRequest(boolean approve, String reason) {
+    }
+
+    public record RoundHistory(int round, String status, String statusName, Instant createdAt, Instant decidedAt,
+                               ReviewDecision decision, List<ReviewEvaluation> evaluations) {
     }
 }

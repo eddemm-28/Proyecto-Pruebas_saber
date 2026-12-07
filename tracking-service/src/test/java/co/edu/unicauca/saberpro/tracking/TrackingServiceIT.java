@@ -35,13 +35,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @Testcontainers(disabledWithoutDocker = true)
-@TestPropertySource(properties = "security.jwt.secret=test-secret-test-secret-test-secret-123456")
+@TestPropertySource(properties = {"security.jwt.jwk-set-uri=http://localhost:1/certs",
+        "spring.rabbitmq.publisher-confirm-type=correlated", "spring.rabbitmq.publisher-returns=true"})
 class TrackingServiceIT {
 
     @Container @ServiceConnection
     static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16-alpine");
     @Container @ServiceConnection
-    static RabbitMQContainer rabbit = new RabbitMQContainer("rabbitmq:3.13-management-alpine");
+    static RabbitMQContainer rabbit = new RabbitMQContainer("rabbitmq:3-management");
 
     @Autowired MockMvc mvc;
     @Autowired EventPublisher publisher;
@@ -81,7 +82,7 @@ class TrackingServiceIT {
     }
 
     private static MockHttpServletRequestBuilder as(MockHttpServletRequestBuilder req, UUID id, String role) {
-        return req.with(jwt().jwt(j -> j.subject(id.toString()).claim("login", "u").claim("role", role))
+        return req.with(jwt().jwt(j -> j.subject(id.toString()).claim("preferred_username", "u").claim("realm_access", java.util.Map.of("roles", java.util.List.of(role))))
                 .authorities(new SimpleGrantedAuthority("ROLE_" + role)));
     }
 }

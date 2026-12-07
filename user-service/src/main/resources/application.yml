@@ -19,11 +19,22 @@ spring:
     enabled: true
     locations: classpath:db/migration
 
+# Proveedor de identidad: keycloak (mediano/grande) o local (pequeno, sin Keycloak)
+idp:
+  provider: ${IDP_PROVIDER:keycloak}
+  keycloak:
+    base-url: ${KEYCLOAK_URL:http://localhost:8180}
+    realm: ${KEYCLOAK_REALM:saberpro}
+    client-id: ${KEYCLOAK_CLIENT_ID:saberpro-backend}
+    client-secret: ${KEYCLOAK_CLIENT_SECRET:cambiar-este-secreto}
+  local:
+    issuer: saberpro-local
+    token-minutes: ${LOCAL_TOKEN_MINUTES:120}
+
 security:
   jwt:
-    secret: ${JWT_SECRET:dev-secret-dev-secret-dev-secret-0123456789}
-    issuer: saberpro-user-service
-    expiration-minutes: ${JWT_EXPIRATION_MINUTES:60}
+    jwk-set-uri: ${JWK_SET_URI:http://localhost:8180/realms/saberpro/protocol/openid-connect/certs}
+    issuer: ${JWT_ISSUER:}
   bcrypt-strength: 10
   bootstrap-admin:
     login: ${ADMIN_LOGIN:admin}

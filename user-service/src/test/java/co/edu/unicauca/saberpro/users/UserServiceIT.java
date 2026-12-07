@@ -19,12 +19,12 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/** A22: integración real con PostgreSQL 16 (Testcontainers) + Flyway + seguridad JWT. */
+/** Integracion con PostgreSQL 16 (Testcontainers) usando el proveedor de identidad local (RS256). */
 @SpringBootTest
 @AutoConfigureMockMvc
 @Testcontainers(disabledWithoutDocker = true)
 @TestPropertySource(properties = {
-        "security.jwt.secret=test-secret-test-secret-test-secret-123456",
+        "idp.provider=local",
         "security.bootstrap-admin.login=admin",
         "security.bootstrap-admin.password=Admin123*"})
 class UserServiceIT {
@@ -42,11 +42,11 @@ class UserServiceIT {
     void registroLoginYPermisosPorRol() throws Exception {
         mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"login":"est1","fullName":"Estudiante Uno","email":"est1@x.co","password":"Segura1*"}"""))
+                                {"login":"est1","fullName":"Estudiante Uno","email":"est1@x.co","password":"Segura12*"}"""))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.role").value("ESTUDIANTE"));
 
-        String estToken = login("est1", "Segura1*");
+        String estToken = login("est1", "Segura12*");
         mvc.perform(get("/api/users/me").header("Authorization", "Bearer " + estToken))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.login").value("est1"));

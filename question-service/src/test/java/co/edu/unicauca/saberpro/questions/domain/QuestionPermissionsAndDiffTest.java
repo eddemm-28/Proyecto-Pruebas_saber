@@ -37,8 +37,16 @@ class QuestionPermissionsAndDiffTest {
         assertThrows(ForbiddenOperationException.class,
                 () -> QuestionPermissions.checkCanApply(QuestionAction.APPROVE, QuestionStatus.EN_REVISION, "ADMINISTRADOR", true, null));
         assertThrows(IllegalArgumentException.class,
-                () -> QuestionPermissions.checkCanApply(QuestionAction.REJECT, QuestionStatus.EN_REVISION, "REVISOR", false, " "));
-        assertDoesNotThrow(() -> QuestionPermissions.checkCanApply(QuestionAction.REJECT, QuestionStatus.EN_REVISION, "REVISOR", false, "Distractor B ambiguo"));
+                () -> QuestionPermissions.checkCanApply(QuestionAction.REJECT, QuestionStatus.EN_REVISION, "SISTEMA", false, " "));
+        assertDoesNotThrow(() -> QuestionPermissions.checkCanApply(QuestionAction.REJECT, QuestionStatus.EN_REVISION, "SISTEMA", false, "Distractor B ambiguo"));
+    }
+
+    @Test
+    void desdeElCorte3ElRevisorNoApruebaPorRest() {
+        // la revisión pasa por el review-service; por REST solo queda la contingencia del admin
+        assertThrows(ForbiddenOperationException.class,
+                () -> QuestionPermissions.checkCanApply(QuestionAction.APPROVE, QuestionStatus.EN_REVISION, "REVISOR", false, null));
+        assertDoesNotThrow(() -> QuestionPermissions.checkCanApply(QuestionAction.APPROVE, QuestionStatus.EN_REVISION, "ADMINISTRADOR", false, null));
     }
 
     @Test

@@ -2,6 +2,7 @@ package co.edu.unicauca.saberpro.client;
 
 import co.edu.unicauca.saberpro.client.controller.AuthController;
 import co.edu.unicauca.saberpro.client.controller.QuestionController;
+import co.edu.unicauca.saberpro.client.controller.ReviewController;
 import co.edu.unicauca.saberpro.client.controller.SimulationController;
 import co.edu.unicauca.saberpro.client.controller.TrackingController;
 import co.edu.unicauca.saberpro.client.controller.UserAdminController;
@@ -18,6 +19,7 @@ public class AppContext {
     private final QuestionController questions;
     private final SimulationController simulations;
     private final TrackingController tracking;
+    private final ReviewController reviews;
 
     public AppContext(String baseUrl) {
         this.api = new ApiClient(baseUrl, session::token);
@@ -26,6 +28,8 @@ public class AppContext {
         this.questions = new QuestionController(api);
         this.simulations = new SimulationController(api);
         this.tracking = new TrackingController(api);
+        this.reviews = new ReviewController(api);
+        api.setTokenRefresher(auth::refresh);
     }
 
     /** URL del gateway: -Dsaberpro.api=... o variable SABERPRO_API_URL; por defecto localhost:8080. */
@@ -44,4 +48,5 @@ public class AppContext {
     public QuestionController questions() { return questions; }
     public SimulationController simulations() { return simulations; }
     public TrackingController tracking() { return tracking; }
+    public ReviewController reviews() { return reviews; }
 }
